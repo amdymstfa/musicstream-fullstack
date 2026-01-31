@@ -57,6 +57,7 @@
       <artifactId>spring-boot-starter-web</artifactId>
     </dependency>
 
+
     <!-- Spring Boot Data JPA - Persistance -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -193,14 +194,14 @@
       <scope>test</scope>
     </dependency>
 
-    <!-- H2 Database - Pour tests unitaires  -->
+    <!-- H2 Database  -->
     <dependency>
       <groupId>com.h2database</groupId>
       <artifactId>h2</artifactId>
       <scope>test</scope>
     </dependency>
 
-    <!-- AssertJ - Assertions fluides  -->
+    <!-- AssertJ -->
     <dependency>
       <groupId>org.assertj</groupId>
       <artifactId>assertj-core</artifactId>
