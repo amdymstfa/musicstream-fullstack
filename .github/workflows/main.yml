@@ -1,0 +1,80 @@
+# CI/CD pipeline name (visible in GitHub Actions UI)
+name: CI/CD Pipeline
+
+# Trigger the workflow on push and pull request
+on:
+  push:
+  pull_request:
+
+jobs:
+
+  # =========================
+  # Backend Tests (Spring Boot)
+  # =========================
+  test-backend:
+    runs-on: ubuntu-latest
+
+    # PostgreSQL service for backend tests
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: musicstream
+          POSTGRES_USER: admin
+          POSTGRES_PASSWORD: password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U admin"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      # Checkout repository
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Set up Java 17
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # Run backend tests
+      - name: Run backend tests
+        working-directory: backend
+        env:
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/musicstream
+          SPRING_DATASOURCE_USERNAME: admin
+          SPRING_DATASOURCE_PASSWORD: password
+        run: ./mvnw test
+
+
+  # =========================
+  # Frontend Tests
+  # =========================
+  test-frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout repository
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Set up Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      # Install frontend dependencies
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm install
+
+      # Run frontend tests
+      - name: Run frontend tests
+        working-directory: frontend
+        run: npm test
