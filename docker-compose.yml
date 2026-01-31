@@ -1,0 +1,67 @@
+# Docker Compose file format version
+version: '3.8'  
+
+services:
+
+  # =========================
+  # PostgreSQL Database
+  # =========================
+  postgres:
+    image: postgres:15                      
+    container_name: musicstream-postgres    
+    restart: always                         
+
+    environment:
+      POSTGRES_DB: musicstream            
+      POSTGRES_USER: admin                 
+      POSTGRES_PASSWORD: password          
+
+    ports:
+      - "5432:5432"                        
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data    
+
+  # =========================
+  # Spring Boot Backend
+  # =========================
+  backend:
+    build: ./backend       
+    container_name: musicstream-backend
+    restart: always
+
+    ports:
+      - "8080:8080"                      
+
+    depends_on:
+      - postgres                        
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/musicstream
+      # JDBC URL: connect to PostgreSQL using the service name "postgres"
+
+      SPRING_DATASOURCE_USERNAME: admin    
+      SPRING_DATASOURCE_PASSWORD: password  
+
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update  
+      SPRING_JPA_SHOW_SQL: "true"            
+
+  # =========================
+  # Frontend Application
+  # =========================
+  frontend:
+    build: ./frontend                      
+    container_name: musicstream-frontend
+    restart: always
+
+    ports:
+      - "80:80"                            
+
+    depends_on:
+      - backend                            
+
+# =========================
+# Named Volumes
+# =========================
+volumes:
+  pgdata:                                 
