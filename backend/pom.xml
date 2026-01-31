@@ -35,7 +35,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
     <!-- Dependencies version -->
-    <jjwt.version>0.12.3</jjwt.version>
+    <jjwt.version>0.11.5</jjwt.version>
     <lombok.version>1.18.30</lombok.version>
     <springdoc.version>2.3.0</springdoc.version>
     <jacoco.version>0.8.11</jacoco.version>
